@@ -1,0 +1,40 @@
+/* .rating-a i{
+    color: black !important;
+    margin-right: 0px;
+} */
+.rating-a{
+    color: black !important;
+    margin-right: 0px;
+}
+
+/* Estilo para los minutos - FUERZA EL COLOR OSCURO */
+.clase-time {
+    background-color: #f3f6f9 !important; /* Gris claro de fondo */
+    color: #3f4254 !important;           /* Gris muy oscuro (casi negro) para el texto */
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+/* Estilo cuando la lección está seleccionada */
+.active-lesson-bg {
+    background-color: #f1faff !important; /* Azul muy clarito de fondo */
+    border-left: 4px solid #0095E8 !important;
+}
+
+/* Asegurar que el texto de la lección activa sea azul */
+.active-lesson-bg .text-dark-75 {
+    color: #0095E8 !important;
+}
+
+/* Efecto hover suave */
+.leccion-link:hover {
+    background-color: #f8f9fa;
+    text-decoration: none;
+}
+
+.transition-all {
+    transition: all 0.2s ease-in-out;
+}
+

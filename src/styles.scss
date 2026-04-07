@@ -1,0 +1,93 @@
+/* ==========================================================================
+   CONFIGURACIÓN PROFESIONAL DE TOASTS (ESTILO METRONIC / ÍNDICE)
+   ========================================================================== */
+
+/* 1. Ajuste de Posición y Contenedor Global */
+.toast-container {
+    /* Bajamos el toast para que quede por debajo del navbar (aprox 80px) */
+    top: 55px !important; 
+    right: 20px !important;
+    padding-top: 0 !important;
+}
+
+.toast-container .ngx-toastr {
+    /* Espaciado interno para fuentes grandes e iconos */
+    padding: 20px 22px 20px 65px !important; 
+    border-radius: 0.6rem !important;
+    box-shadow: 0 0.5rem 1.5rem 0.5rem rgba(0, 0, 0, 0.08) !important;
+    font-family: 'Inter', Helvetica, sans-serif !important;
+    width: 450px !important; /* Un poco más ancho para que el texto luzca premium */
+    opacity: 1 !important;
+    transition: all 0.3s ease-in-out;
+}
+
+/* 2. Estilo SUCCESS (Verde - Actualización/Éxito) */
+.toast-success {
+    background-color: #e8fff3 !important; /* Verde pastel de fondo */
+    border: 3px solid #50cd89 !important;   /* Borde verde Metronic */
+    background-image: none !important;      /* Quitamos icono por defecto para usar el personalizado */
+
+    .toast-title {
+        color: #50cd89 !important;          /* Color igual al borde */
+        font-size: 1.3rem !important;       /* Fuente grande */
+        font-weight: 800 !important;        /* Extra negrita */
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+
+    .toast-message {
+        color: #50cd89 !important;          /* Color igual al borde */
+        font-size: 1.15rem !important;      /* Tamaño legible */
+        font-weight: 700 !important;
+    }
+}
+
+/* 3. Estilo ERROR / WARNING (Rojo - Validación/Campos vacíos) */
+.toast-error, .toast-warning {
+    background-color: #fff5f8 !important; /* Rojo pastel de fondo */
+    border: 3px solid #f1416c !important;   /* Borde rojo Metronic */
+    background-image: none !important;
+
+    .toast-title {
+        color: #f1416c !important;          /* Color igual al borde */
+        font-size: 1.3rem !important; 
+        font-weight: 800 !important;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+
+    .toast-message {
+        color: #f1416c !important; 
+        font-size: 1.15rem !important; 
+        font-weight: 700 !important;
+    }
+}
+
+/* 4. Iconos Personalizados (Check y X) */
+.ngx-toastr::before {
+    position: absolute;
+    left: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: "Font Awesome 6 Free", "Font Awesome 5 Free"; /* Asegúrate de tener FontAwesome cargado */
+    font-weight: 900;
+    font-size: 2rem !important; /* Icono grande y claro */
+}
+
+/* Check para Success */
+.toast-success::before {
+    content: "\f058"; 
+    color: #50cd89 !important;
+}
+
+/* X para Error */
+.toast-error::before {
+    content: "\f057"; 
+    color: #f1416c !important;
+}
+
+/* Efecto Hover opcional */
+.ngx-toastr:hover {
+    box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.12) !important;
+    transform: scale(1.02);
+}

@@ -1,0 +1,227 @@
+.rating{
+    color: black !important;
+    margin-right: 0px;
+}
+.rating-a i{
+    color: black !important;
+    margin-right: 0px;
+}
+
+:host ::ng-deep {
+    /* Estilos para el Badge */
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        display: inline-block;
+        letter-spacing: 0.5px;
+    }
+
+    .badge-process {
+        background-color: rgba(54, 162, 235, 0.1);
+        color: #36a2eb;
+        border: 1px solid rgba(54, 162, 235, 0.2);
+    }
+
+    .badge-complete {
+        background-color: rgba(40, 167, 69, 0.1);
+        color: #28a745;
+        border: 1px solid rgba(40, 167, 69, 0.2);
+    }
+
+    /* Alineación de Barra + Número */
+    .progress-wrapper {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        width: 100% !important;
+        gap: 12px;
+    }
+
+    .progress-wrapper .progress {
+        flex: 1 !important;
+        height: 8px !important;
+        background-color: #f3f3f3 !important;
+        border-radius: 10px !important;
+        margin-bottom: 0 !important;
+        overflow: hidden !important;
+        position: relative !important;
+    }
+
+    /* Anulamos el position: absolute de style.css:28833 */
+    .progress-wrapper .progress-number {
+        position: static !important; 
+        display: inline-block !important;
+        min-width: 45px !important;
+        text-align: right !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        color: #555 !important;
+        margin: 0 !important;
+    }
+}
+
+:host ::ng-deep {
+    .btn-disabled {
+        background: #e6e6e6 !important; /* Gris claro */
+        color: #999 !important;        /* Texto gris */
+        border-color: #ddd !important;
+        cursor: not-allowed !important;
+        pointer-events: none;          /* Evita que hagan clic */
+        
+        &::before {
+            display: none !important;  /* Quita el efecto gradient si existe */
+        }
+    }
+}
+
+
+/* Variables estilo Metronic v8+ */
+$gray-900: #181c32; // Casi negro corporativo Metronic
+$gray-800: #3f4254; // Gris oscuro
+$gray-700: #5e6278; // Gris medio
+$gray-600: #7e8299; // Gris claro
+$gray-500: #a1a5b7; // Gris tenue
+$gray-400: #e4e6ef; // Gris de borde sutil
+$primary-color: #009ef7; // Azul Metronic
+
+// Asegurar Poppins para el estilo Metronic
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap');
+
+// Estilos de utilidad tipo Metronic
+.fw-boldest { font-weight: 900 !important; }
+.ls-2 { letter-spacing: 0.2rem !important; }
+.ls-3 { letter-spacing: 0.3rem !important; }
+
+.metronic-certificate-modal {
+    font-family: 'Poppins', sans-serif;
+    border-radius: 0.75rem; // Bordes suaves corporativos
+    box-shadow: 0 0.5rem 1.5rem 0.5rem rgba(0, 0, 0, 0.075) !important; // Sombra sutil v8+
+
+    .modal-header {
+        .modal-title {
+            // Unificamos el estilo Metronic
+            margin-top: -0.25rem;
+        }
+
+        .close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            opacity: 0.7;
+            margin-top: -0.5rem;
+            &:hover { opacity: 1; color: $gray-900 !important; }
+        }
+    }
+
+    .certificate-container {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 5rem 3rem; // Espaciado interno premium
+        border: 1px solid $gray-400; // Borde sutil del "papel"
+        border-radius: 0.5rem;
+
+        .certificate-content {
+            // Asegura que el contenido esté totalmente centrado
+            padding: 3rem; 
+            
+            .content-wrapper {
+                // Hacemos que los textos escalen con el ancho de la tarjeta (viewport width del contenedor)
+                
+                .text-overline {
+                    display: block;
+                    font-size: 1vw; // Escalable
+                    text-transform: uppercase;
+                    margin-bottom: 0.75rem;
+                }
+
+                .student-name {
+                    font-size: 3.5vw; // Grande y profesional
+                    margin-top: 0;
+                    line-height: 1.1;
+                }
+
+                .text-description {
+                    font-size: 1.3vw;
+                    line-height: 1.6;
+                    max-width: 90%;
+                    margin-left: auto;
+                    margin-right: auto;
+                }
+
+                .course-title {
+                    font-size: 2.8vw;
+                    color: $primary-color !important;
+                    margin-bottom: 2.5rem;
+                    line-height: 1.2;
+                }
+
+                .certificate-footer {
+                    margin-top: 3rem;
+                    border-top: 1px dotted $gray-500;
+                    padding-top: 2rem;
+                    .date {
+                        font-size: 1.1vw;
+                        font-style: italic;
+                    }
+                }
+                
+                // Separador sutil v8+
+                .separator.separator-dotted {
+                    border-bottom: 1px dotted $gray-400;
+                }
+            }
+        }
+    }
+    
+    // Botones estilo Metronic
+    .btn-primary {
+        background-color: $primary-color;
+        border-color: $primary-color;
+        color: #fff;
+        &:hover {
+            background-color: darken($primary-color, 10%);
+            border-color: darken($primary-color, 10%);
+        }
+    }
+    
+    .btn-outline-gray {
+        background-color: transparent;
+        border: 1px solid $gray-400;
+        color: $gray-700;
+        &:hover {
+            background-color: $gray-400;
+            color: $gray-900;
+        }
+    }
+}
+
+// Media Query para pantallas pequeñas
+@media (max-width: 991px) {
+    .metronic-certificate-modal .certificate-container {
+        // En tablets/móviles, incrementamos un poco los textos fijos para legibilidad
+        padding: 3rem 1.5rem;
+        .certificate-content .content-wrapper {
+            .student-name { font-size: 2.5rem; }
+            .course-title { font-size: 2rem; }
+            .text-description { font-size: 1rem; }
+            .text-overline, .certificate-footer .date { font-size: 0.9rem; }
+        }
+    }
+}
+
+// Estilos para la impresión (Descarga PDF)
+@media print {
+    .modal-content.metronic-certificate-modal {
+        box-shadow: none !important;
+        border: none !important;
+        .certificate-container {
+            border: none !important;
+            box-shadow: none !important;
+        }
+    }
+}
+

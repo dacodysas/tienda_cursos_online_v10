@@ -1,0 +1,121 @@
+<div class="rbt-breadcrumb-default ptb--100 ptb_md--50 ptb_sm--30 bg-gradient-1">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-inner text-center">
+                    <h2 class="title">CARRITO</h2>
+                    <ul class="page-list">
+                        <li class="rbt-breadcrumb-item"><a href="/">Inicio</a></li>
+                        <li><div class="icon-right"><i class="feather-chevron-right"></i></div></li>
+                        <li class="rbt-breadcrumb-item active">Cart</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="rbt-cart-area bg-color-white rbt-section-gap">
+    <div class="cart_area">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="cart-table table-responsive mb--60">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th class="pro-thumbnail">IMAGEN</th>
+                                    <th class="pro-title">CURSO</th>
+                                    <th class="pro-price">PRECIO</th>
+                                    <th class="pro-quantity">DETALLES</th>
+                                    <th class="pro-subtotal">TOTAL</th>
+                                    <th class="pro-remove">ELIMINAR</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <ng-container *ngFor="let cart of listCarts">
+                                    <tr>
+                                        <td class="pro-thumbnail">
+                                            <a [routerLink]="['/landing-curso/', cart.course.slug]" target="_blank">
+                                                <img [src]="cart.course.imagen" alt="Product">
+                                            </a>
+                                        </td>
+                                        <td class="pro-title">
+                                            <a [routerLink]="['/landing-curso/', cart.course.slug]" target="_blank">{{cart.course.title}}</a>
+                                        </td>
+                                        <td class="pro-price">
+                                            <span>{{ cart.precio_unitario | currency:'COP':'$':'1.0-0' }}</span>
+                                        </td>
+                                        <td class="pro-quantity">
+                                            <ng-container *ngIf="cart.code_cupon || cart.code_discount">
+                                                <small style="color: #e31c25;">Descuento aplicado</small><br>
+                                                <small>Código: {{ cart.code_cupon || cart.code_discount }}</small>
+                                            </ng-container>
+                                        </td>
+                                        <td class="pro-subtotal">
+                                            <span>{{ cart.total | currency:'COP':'$':'1.0-0' }}</span>
+                                        </td>
+                                        <td class="pro-remove">
+                                            <a href="javascript:void(0)" (click)="removeItem(cart)">
+                                                <i class="feather-x"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </ng-container>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="row g-5">
+                        <div class="col-lg-6 col-12">
+                            <div class="discount-coupon edu-bg-shade">
+                                <h4 class="title mb--30">Código de cupón de descuento</h4>
+                                <div class="row">
+                                    <div class="col-md-6 col-12 mb--25">
+                                        <input type="text" placeholder="Código de Cupón" [(ngModel)]="code" name="code">
+                                    </div>
+                                    <div class="col-md-6 col-12 mb--25">
+                                        <button class="rbt-btn btn-gradient btn-sm" (click)="applyCupon()">
+                                            Aplicar Código
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-5 offset-lg-1 col-12">
+                            <div class="cart-summary">
+                                <div class="cart-summary-wrap">
+                                    <h4 class="title mb--30">Resumen del carrito</h4>
+                                    <p>Sub Total <span>{{ totalSum | currency:'COP':'$':'1.0-0' }}</span></p>
+                                    
+                                    <p *ngIf="totalSum > finalTotal" style="color: #e31c25;">
+                                        Descuento <span>- {{ (totalSum - finalTotal) | currency:'COP':'$':'1.0-0' }}</span>
+                                    </p>
+
+                                    <h2>Total <span>{{ finalTotal | currency:'COP':'$':'1.0-0' }}</span></h2>
+
+                                    <div *ngIf="totalSumUSD > 0 && !is_loading" class="usd-equivalent mt-2">
+                                        <p class="text-muted">
+                                            Equivalente aprox: <strong class="text-success">{{ totalSumUSD | currency:'USD':'$':'1.2-2' }}</strong>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="cart-submit-btn-group">
+                                    <div class="single-button w-100">
+                                        <div *ngIf="is_loading" class="text-center mb-3">
+                                            <div class="spinner-border text-primary" role="status"></div>
+                                            <p>Sincronizando moneda...</p>
+                                        </div>
+                                        <div [hidden]="is_loading || totalSumUSD <= 0" #paypal></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
